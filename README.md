@@ -14,6 +14,7 @@
     <a href="https://trendshift.io/repositories/15538"><img src="https://trendshift.io/api/badge/repositories/15538" alt="PDF Craft | GitHub Trending on Trendshift" width="250" height="55" /></a>
   </p>
   <p>
+    <a href="https://pdfcraft.ai/"><strong>Official website</strong></a> ·
     <a href="https://pdfcraft.ai/pdf-craft/?utm_source=pdf_craft_readme&amp;utm_medium=referral&amp;utm_campaign=pdfcraft_online&amp;utm_content=readme_en_top"><strong>Convert PDFs online</strong></a> ·
     <a href="#quick-start"><strong>Python quick start</strong></a> ·
     <a href="#documentation"><strong>Documentation</strong></a>
@@ -189,6 +190,8 @@ See [PDF conversion and translation](docs/en/PDF_TRANSLATION.md), [EPUB translat
 ## OCR and runtime requirements
 
 PDF Craft supports **DeepSeek OCR, DeepSeek OCR 2, Unlimited OCR, and MiniCPM-OCR**. DeepSeek OCR, DeepSeek OCR 2, and Unlimited OCR offer local and remote configurations; MiniCPM-OCR uses a remote service.
+
+Use `DeepSeekOfficialOCRConfig` to send rendered pages directly to [DeepSeek's official OCR API](docs/en/OCR_BACKENDS.md#official-deepseek-ocr-api) with your DeepSeek API key.
 
 The standard installation supports remote OCR. For local OCR, install the extra:
 
