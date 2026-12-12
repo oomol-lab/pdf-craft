@@ -1,7 +1,10 @@
 """Regression coverage for safe inline-formula handling in PDF patches."""
 
 from io import BytesIO
+import os
+import subprocess
 import unittest
+from unittest.mock import patch
 from typing import Any, cast
 
 import pypdf
@@ -17,10 +20,10 @@ from pdf_craft.pipeline.pdf.inline_formula import InlineFormulaPDFRenderer
 
 
 class TestPDFInlineFormulaFallback(unittest.TestCase):
-    def test_real_tex_renderer_emits_a_vector_pdf_when_available(self):
+    def test_real_mathjax_renderer_emits_a_vector_pdf_when_available(self):
         renderer = InlineFormulaPDFRenderer()
         if not renderer.available:
-            self.skipTest("requires a complete local Matplotlib/TeX PDF backend")
+            self.skipTest("requires a configured local MathJax PDF backend")
         fragment = renderer.render(r"\frac{a}{b}+\alpha_i", 10)
         self.assertIsNotNone(fragment)
         assert fragment is not None
@@ -31,16 +34,53 @@ class TestPDFInlineFormulaFallback(unittest.TestCase):
         self.assertAlmostEqual(float(page.mediabox.width), fragment.width, places=3)  # pylint: disable=no-member
         self.assertAlmostEqual(float(page.mediabox.height), fragment.height, places=3)  # pylint: disable=no-member
 
-    def test_real_tex_renderer_supports_mathbb_when_available(self):
+    def test_real_mathjax_renderer_supports_mathbb_when_available(self):
         renderer = InlineFormulaPDFRenderer()
         if not renderer.available:
-            self.skipTest("requires a complete local Matplotlib/TeX PDF backend")
+            self.skipTest("requires a configured local MathJax PDF backend")
         fragment = renderer.render(r"(\mathbb{Z} / q\mathbb{Z})^{*}", 10)
         self.assertIsNotNone(fragment)
         assert fragment is not None
         self.assertTrue(fragment.pdf.startswith(b"%PDF"))
         self.assertGreater(fragment.width, 0)
         self.assertGreater(fragment.height, fragment.descent)
+
+    def test_mathjax_renders_multiline_math_as_vectors(self):
+        renderer = InlineFormulaPDFRenderer()
+        if not renderer.available:
+            self.skipTest("requires a configured local MathJax PDF backend")
+        for formula in (
+            r"\begin{pmatrix}a&b\\c&d\end{pmatrix}",
+            r"\begin{vmatrix}a&b\\c&d\end{vmatrix}",
+            r"\begin{cases}x&x>0\\0&x\le0\end{cases}",
+        ):
+            with self.subTest(formula=formula):
+                fragment = renderer.render(formula, 10)
+                self.assertIsNotNone(fragment)
+                assert fragment is not None
+                page = cast(Any, pypdf.PdfReader(BytesIO(fragment.pdf)).pages[0])
+                self.assertGreater(fragment.height, 10)
+                self.assertEqual(len(page.images), 0)  # pylint: disable=no-member
+                contents = page.get_contents()  # pylint: disable=no-member
+                assert contents is not None
+                self.assertTrue(any(op == b"c" for _, op in contents.operations))
+
+    def test_timeout_falls_back_and_formula_is_sent_via_stdin(self):
+        with patch.dict(os.environ, {"PDF_CRAFT_MATHJAX_DIR": os.path.abspath("mathjax")}), patch(
+            "pdf_craft.pipeline.pdf.inline_formula.which", return_value="node",
+        ):
+            renderer = InlineFormulaPDFRenderer()
+        renderer._available = True  # pylint: disable=protected-access
+        with patch(
+            "pdf_craft.pipeline.pdf.inline_formula.subprocess.run",
+            side_effect=subprocess.TimeoutExpired("node", 5),
+        ) as run:
+            self.assertIsNone(renderer.render("x^2", 10))
+            self.assertIsNone(renderer.render("x^2", 10))
+            run.assert_called_once()
+            self.assertNotIn("x^2", run.call_args.args[0])
+            self.assertIn(b"x^2", run.call_args.kwargs["input"])
+            self.assertGreater(run.call_args.kwargs["timeout"], 0)
 
     def test_plain_text_converter_is_shared_with_epub(self):
         self.assertEqual(latex_to_plain_text(r"\mathbb{Z}\to\mathbb{C}"), "ℤ→ℂ")

@@ -594,7 +594,7 @@ EPUB-only 程序直接构造不带 PDF 配置的 `PDFCraft()` 或 `AsyncPDFCraft
   中点向右按自然宽度绘制，仍不满足时再走同一强制写入兜底。
 
   `render_inline_formulas=True` 是默认值。章节 XML 会保留行内公式，使它们参与段落翻译上下文而不被
-  替换；当 Matplotlib 与本机 TeX 可用时，patcher 将其写为 PDF 矢量内容，否则（或单个公式失败时）
+  替换；配置可选 MathJax 后端后，patcher 将其写为 PDF 矢量内容，否则（或单个公式失败时）
   自动降级为可读 plain text。将该选项设为 `False` 可显式选择 plain-text 行为。Qt 负责普通文本的
   原生 shaping、断行、字体 fallback 和字形定位；只有公式及其紧随可见空白是不可拆分原子。矢量公式
   片段携带 plain-text 的 PDF `/ActualText` 语义替代，但 pdf-craft 不生成完整 tagged PDF，不能保证

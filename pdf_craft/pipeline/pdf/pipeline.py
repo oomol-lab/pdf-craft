@@ -337,7 +337,7 @@ def _to_pdf_patch_content(items) -> tuple[str, tuple[PDFInlineFormula, ...]]:
 
     XML translation intentionally keeps :class:`InlineExpression` nodes in
     the translated Chapter.  Do not serialize them back to delimiter-wrapped
-    LaTeX here: the PDF filler can then render a vector atom when local TeX is
+    LaTeX here: the PDF filler can then render a vector atom when MathJax is
     available, or use its plain-text fallback when it is not.
     """
     parts: list[str] = []

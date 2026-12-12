@@ -32,10 +32,7 @@ The extra supplies the Python runtime for local models. It does not choose a PyT
 - A CUDA-capable NVIDIA GPU, matching PyTorch, model storage, and adequate VRAM for local OCR
 
 PySide6/Qt is installed as a Python dependency. PDF patching also needs suitable
-local fonts. Vector inline-formula rendering is optional: when enabled it needs
-Matplotlib plus a TeX installation whose `latex` command is available. Without either
-runtime, or when one formula cannot render, patching continues with readable plain
-text for that formula.
+local fonts. Vector inline-formula rendering uses an optional, locally configured MathJax backend.
 
 Using a virtual environment is recommended:
 
@@ -108,13 +105,25 @@ runs Python.
 
 ## Optional: vector inline formulas in patched PDFs
 
-`PatchTextOptions(render_inline_formulas=True)` is the default. When Matplotlib and
-TeX are available, inline LaTeX is written back as a vector PDF fragment; otherwise
-pdf-craft falls back to readable plain text rather than failing the PDF.
+Install Node.js 24 and the following packages in a directory you control.
+Point `PDF_CRAFT_MATHJAX_DIR` at that absolute directory (the parent of
+`node_modules`) in the environment that runs pdf-craft.
 
-Install Matplotlib in the environment running pdf-craft and install a TeX
-distribution that exposes `latex` on `PATH`. This is independent of OCR and is not
-required when plain-text formula fallback is acceptable.
+```bash
+npm install --prefix "$HOME/.local/share/pdf-craft-mathjax" --save-exact \
+  @mathjax/src@4.1.3 pdfkit@0.21.0 svg-to-pdfkit@0.1.8
+export PDF_CRAFT_MATHJAX_DIR="$HOME/.local/share/pdf-craft-mathjax"
+```
+
+On Windows, set the same environment variable in PowerShell using
+`$env:PDF_CRAFT_MATHJAX_DIR = "C:\path\to\pdf-craft-mathjax"`.
+Keep `node` on `PATH`. MathJax's npm dependencies include its formula font.
+
+With the default `PatchTextOptions(render_inline_formulas=True)`, a configured
+backend writes supported expressions as vector fragments. Missing dependencies,
+unsupported syntax, and rendering failures fall back to readable plain text.
+The Python package does not install the backend or download assets at render time.
+
 
 ## Local OCR setup
 

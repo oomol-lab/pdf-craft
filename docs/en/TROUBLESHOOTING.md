@@ -16,7 +16,7 @@ When a real conversion fails, first identify the layer: PDF reading and renderin
 | --- | --- |
 | `Poppler not found in PATH` | Install Poppler and make its commands visible to the process. |
 | PDF patching cannot start or reports Ghostscript | Install Ghostscript and make `gs` visible to the process. |
-| Inline formulas are plain text instead of vectors | Install Matplotlib and local TeX, or accept the intentional fallback. |
+| Inline formulas are plain text instead of vectors | Check the optional MathJax setup in [Installation](INSTALLATION.md). |
 | Local OCR cannot use CUDA | NVIDIA driver, CUDA-enabled PyTorch, visible GPU, and `pdf-craft[local]`. |
 | Local OCR cannot find a model | Cache path, disk space, and `local_only`. |
 | Vendor OCR returns an error | Endpoint, model, credential, network access, quota, and rate limits. |
@@ -112,10 +112,9 @@ the original `/Annots` array is reattached above it so links, highlights, notes,
 forms remain interactive. Erasure uses a padded local RGB background color rather
 than texture reconstruction. `APPEND_BLOCK` is unsupported.
 
-Inline formulas default to vector PDF rendering when Matplotlib and local TeX are
-both available. They intentionally fall back to readable plain text if either
-runtime is absent or one formula fails, so a missing TeX setup does not fail the
-whole PDF. Set `PatchTextOptions(render_inline_formulas=False)` to request the same
+Inline formulas use the optional MathJax backend for vector rendering. Check that
+`node` is on `PATH` and `PDF_CRAFT_MATHJAX_DIR` points to the package installation.
+Unavailable backends or individual rendering failures use readable plain text. Set `PatchTextOptions(render_inline_formulas=False)` to request the same
 plain-text mode explicitly.
 
 ## What to include in a bug report

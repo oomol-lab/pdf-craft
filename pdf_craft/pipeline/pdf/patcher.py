@@ -637,7 +637,7 @@ class PDFPatcher:
 def _formula_fragment_with_actual_text(pypdf, pdf: bytes, latex: str):
     """Return one formula fragment whose visible marks carry replacement text.
 
-    A TeX/Matplotlib fragment is a visual PDF subtree, not the surrounding
+    A formula fragment is a visual PDF subtree, not the surrounding
     Qt text layer. Wrapping its content in a marked-content ``Span`` gives
     compliant extractors a character replacement without adding transparent
     text or changing the formula's measured geometry. The span travels with
@@ -646,14 +646,14 @@ def _formula_fragment_with_actual_text(pypdf, pdf: bytes, latex: str):
     This deliberately does *not* claim to construct a complete tagged PDF:
     the surrounding Qt text page has no structure tree. It does ensure that
     an extractor which supports marked-content ``ActualText`` sees the plain
-    formula once rather than the TeX fragment's implementation glyphs.
+    formula once rather than individual drawing glyphs.
     """
     fragment = pypdf.PdfReader(BytesIO(pdf)).pages[0]
     actual_text = latex_to_plain_text(latex)
-    return _set_page_actual_text(fragment, actual_text)
+    return _set_page_actual_text(fragment, actual_text, isolate_graphics=True)
 
 
-def _set_page_actual_text(page, actual_text: str):
+def _set_page_actual_text(page, actual_text: str, *, isolate_graphics: bool = False):
     """Mark an existing PDF text stream with one extractor replacement string."""
     contents = page.get_contents()
     if not actual_text or contents is None:
@@ -675,6 +675,11 @@ def _set_page_actual_text(page, actual_text: str):
         NameObject("/Encoding"): NameObject("/WinAnsiEncoding"),
     })
 
+    data = contents.get_data()
+    if isolate_graphics:
+        # PDFKit flips its coordinate system at the start of the fragment.
+        # Restore it before Poppler closes the marked-content sequence.
+        data = b"q\n" + data + b"\nQ"
     stream = DecodedStreamObject()
     stream.set_data(
         b"/Span << /ActualText " + _pdf_utf16_hex_string(actual_text) + b" >> BDC\n"
@@ -683,7 +688,7 @@ def _set_page_actual_text(page, actual_text: str):
         # glyph anchors the same marked sequence without affecting appearance
         # or adding an independently selectable duplicate.
         + b"q\nBT /PDFCraftActualText 1 Tf 3 Tr 1 1 Td ( ) Tj ET\nQ\n"
-        + contents.get_data()
+        + data
         + b"\nEMC\n"
     )
     page[NameObject("/Contents")] = stream

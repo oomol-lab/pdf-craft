@@ -139,7 +139,7 @@ OCR_DOMAIN = ExecutionDomain("ocr", 1)
 # has process-global state elsewhere. A fresh subprocess per operation avoids
 # inheriting a host application's Qt state and is portable to spawn-only hosts.
 QT_DOMAIN = ProcessExecutionDomain("qt")
-# Matplotlib/TeX is serialized on a stable worker and never touches Qt.
+# EPUB rendering is serialized on a stable worker and never touches Qt.
 TEX_DOMAIN = ExecutionDomain("tex", 1)
 
 

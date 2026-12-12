@@ -26,7 +26,7 @@ OCR 请求成功并不代表翻译 LLM 已经配置正确。
 | --- | --- |
 | `Poppler not found in PATH` | Poppler 是否安装、命令是否在 PATH 中 |
 | PDF 写回启动失败或提示 Ghostscript | Ghostscript 是否安装、`gs` 是否在 PATH 中 |
-| 行内公式只显示 plain text 而非矢量公式 | Matplotlib 和本机 TeX 是否安装；否则这是预期降级 |
+| 行内公式只显示 plain text 而非矢量公式 | 按[安装说明](INSTALLATION.md)检查可选 MathJax 后端配置 |
 | local OCR 报 CUDA 不可用 | PyTorch 是否为 CUDA 版本、驱动和 GPU 是否可见 |
 | local OCR 提示缺少运行时 | 是否安装了 `pdf-craft[local]` |
 | local OCR 报找不到模型 | 模型缓存路径、`local_only` 和模型是否已下载 |
@@ -231,7 +231,8 @@ PDF 翻译写回需要原始 PDF 和与它匹配的提取结果。写回阶段�
 表单等仍可交互。擦除使用带 padding 的局部 RGB 背景色，而不恢复纹理。PDF 写回只支持替换式提交；
 `APPEND_BLOCK` 适用于 Markdown/EPUB 等结构化输出，不适用于 PDF 页面写回。
 
-行内公式默认会在 Matplotlib 和本机 TeX 同时可用时绘制为 PDF 矢量内容。任一可选运行时缺失或某一个
+行内公式使用可选 MathJax 后端生成 PDF 矢量内容。检查 `node` 是否在 `PATH` 中，以及
+`PDF_CRAFT_MATHJAX_DIR` 是否指向安装目录。后端不可用或单个
 公式绘制失败时，会有意降级为可读的 plain text，不会使整份 PDF 失败。若想主动选择这一行为，可设置
 `PatchTextOptions(render_inline_formulas=False)`。
 
