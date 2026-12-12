@@ -197,7 +197,7 @@ For custom fonts, semantic title/body styles, fit rules, alignment, or erase pad
 
 During translation, a model may flatten source LaTeX into natural text such as “16 times”. XML fill validates its complete text against that translation first. Only after the fill loop accepts the response does the program restore the original formulas. This deliberate post-processing may change their textual representation without starting another fill request.
 
-`render_inline_formulas=True` is the default: available Matplotlib and TeX produce vector formula fragments, while a disabled or unavailable renderer (or one failed formula) falls back to readable plain text without failing the PDF. Vector fragments include a plain-text PDF `/ActualText` semantic replacement; this is not a complete tagged-PDF structure, so reader-specific selection and copy order relative to surrounding text are not guaranteed.
+`render_inline_formulas=True` is the default: the optional MathJax backend produces vector formula fragments, while a disabled or unavailable renderer (or one failed formula) falls back to readable plain text without failing the PDF. Vector fragments include a plain-text PDF `/ActualText` semantic replacement; this is not a complete tagged-PDF structure, so reader-specific selection and copy order relative to surrounding text are not guaranteed.
 
 When `max_font_size` is omitted from `PatchTextOptions` or a `PatchTextStyle`, text uses automatic geometry-driven fitting rather than a typographic default size. Its search starts from a small internal probe and expands until the source boxes reject the next size; the largest size that fits wins. Supplying a numeric `max_font_size` remains an explicit hard ceiling, including values such as `12`.
 

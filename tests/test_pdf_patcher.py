@@ -531,13 +531,13 @@ class TestPDFPatcher(unittest.TestCase):
             self.assertEqual(actual_texts, ["ℤ→ℂ"])
             self.assertNotIn(r"\mathbb", actual_texts[0])
 
-    def test_real_matplotlib_formula_extracts_actual_text_in_reading_order(self):
-        """Exercise the actual TeX fragment path with Poppler, not a mock extractor."""
+    def test_real_mathjax_formula_extracts_actual_text_in_reading_order(self):
+        """Exercise the actual MathJax fragment path with Poppler, not a mock extractor."""
         if which("pdftotext") is None:
             self.skipTest("requires Poppler pdftotext for real extraction coverage")
         renderer = InlineFormulaPDFRenderer()
         if not renderer.available:
-            self.skipTest("requires a complete local Matplotlib/TeX PDF backend")
+            self.skipTest("requires a configured local MathJax PDF backend")
 
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

@@ -37,9 +37,7 @@ CUDA 环境安装匹配的 PyTorch。没有可用 CUDA 设备时，使用标准�
 - vendor OCR：网络连接和有效的供应商配置；只要运行 OCR 提取，还需要 Poppler；本机不需要 CUDA。
 - local OCR：支持 CUDA 的 NVIDIA GPU、匹配的 PyTorch、模型缓存、足够的显存和 Poppler。
 
-PySide6/Qt 会作为 Python 依赖安装；PDF 写回还需要本机有合适的字体。行内公式的矢量渲染是
-可选能力：开启时需要 Matplotlib 和能在 `PATH` 中调用的 TeX `latex`；两者缺失或某个公式渲染
-失败时，写回不会中断，而会将该公式降级为可读的 plain text。
+PySide6/Qt 会作为 Python 依赖安装；PDF 写回还需要本机有合适的字体。行内公式矢量渲染使用本地配置的可选 MathJax 后端。
 
 local OCR 的显存需求取决于所选模型、`ocr_size` 和输入页面。不要把某个模型的显存
 经验值当作所有 backend 的硬性要求；如果设备资源不足，优先使用 vendor OCR。
@@ -149,11 +147,22 @@ sudo apt-get install ghostscript
 
 ## 可选：PDF 行内公式矢量渲染
 
-`PatchTextOptions(render_inline_formulas=True)` 默认开启。环境中有 Matplotlib 与 TeX 时，行内
-LaTeX 会作为矢量 PDF fragment 写回；否则 pdf-craft 会安全降级为可读 plain text。
+安装 Node.js 24，在自己管理的目录安装以下 npm 包。在运行 pdf-craft 的环境中，
+将 `PDF_CRAFT_MATHJAX_DIR` 设为该目录的绝对路径（`node_modules` 的上一级）。
 
-在运行 pdf-craft 的 Python 环境安装 Matplotlib，并安装能让 `latex` 出现在 `PATH` 中的 TeX
-发行版即可。这与 OCR 无关；接受 plain-text 公式降级时不需要安装这些可选组件。
+```bash
+npm install --prefix "$HOME/.local/share/pdf-craft-mathjax" --save-exact \
+  @mathjax/src@4.1.3 pdfkit@0.21.0 svg-to-pdfkit@0.1.8
+export PDF_CRAFT_MATHJAX_DIR="$HOME/.local/share/pdf-craft-mathjax"
+```
+
+Windows PowerShell 可用 `$env:PDF_CRAFT_MATHJAX_DIR = "C:\path\to\pdf-craft-mathjax"`。
+确保 `node` 在 `PATH` 中。MathJax 的 npm 依赖包含公式字体。
+
+`PatchTextOptions(render_inline_formulas=True)` 默认开启。后端配置可用时，支持的公式会写成 PDF
+矢量片段；缺少依赖、语法不受支持或渲染失败时，写回可读纯文本。Python 包不会安装后端，
+转换时也不会下载资源。
+
 
 ## local OCR 的 CUDA 环境
 

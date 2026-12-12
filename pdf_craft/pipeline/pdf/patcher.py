@@ -637,7 +637,7 @@ class PDFPatcher:
 def _formula_fragment_with_actual_text(pypdf, pdf: bytes, latex: str):
     """Return one formula fragment whose visible marks carry replacement text.
 
-    A TeX/Matplotlib fragment is a visual PDF subtree, not the surrounding
+    A formula fragment is a visual PDF subtree, not the surrounding
     Qt text layer. Wrapping its content in a marked-content ``Span`` gives
     compliant extractors a character replacement without adding transparent
     text or changing the formula's measured geometry. The span travels with

@@ -312,7 +312,7 @@ device 生成的译文文本 overlay。因此扫描页仍会自然保留扫描�
 翻译模型可以把公式写成“16倍”等自然文本；结构填充先按这份译文进行严格全文校验，
 通过后再由程序恢复原始公式。最终显示的公式因此可能不同于模型译文中的文字写法；
 这种恢复发生在填充修复循环之后，不会因为表示差异而反复请求模型。
-`PatchTextOptions(render_inline_formulas=True)` 是默认行为：环境同时具备 Matplotlib 和本机 TeX 时，
+`PatchTextOptions(render_inline_formulas=True)` 是默认行为：可选 MathJax 后端配置可用时，
 会把公式绘成 PDF 矢量内容；未安装这些可选运行时或单个公式渲染失败时，会自动以可读的 plain text
 降级，整份 PDF 不会因此失败。设为 `False` 可主动使用相同的 plain-text 行为。矢量公式片段会附带
 plain-text 的 PDF `/ActualText` 语义替代；这不是完整的 tagged PDF，因此不同阅读器中公式相对正文的
