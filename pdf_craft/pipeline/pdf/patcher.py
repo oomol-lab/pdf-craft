@@ -650,10 +650,10 @@ def _formula_fragment_with_actual_text(pypdf, pdf: bytes, latex: str):
     """
     fragment = pypdf.PdfReader(BytesIO(pdf)).pages[0]
     actual_text = latex_to_plain_text(latex)
-    return _set_page_actual_text(fragment, actual_text)
+    return _set_page_actual_text(fragment, actual_text, isolate_graphics=True)
 
 
-def _set_page_actual_text(page, actual_text: str):
+def _set_page_actual_text(page, actual_text: str, *, isolate_graphics: bool = False):
     """Mark an existing PDF text stream with one extractor replacement string."""
     contents = page.get_contents()
     if not actual_text or contents is None:
@@ -675,6 +675,11 @@ def _set_page_actual_text(page, actual_text: str):
         NameObject("/Encoding"): NameObject("/WinAnsiEncoding"),
     })
 
+    data = contents.get_data()
+    if isolate_graphics:
+        # PDFKit flips its coordinate system at the start of the fragment.
+        # Restore it before Poppler closes the marked-content sequence.
+        data = b"q\n" + data + b"\nQ"
     stream = DecodedStreamObject()
     stream.set_data(
         b"/Span << /ActualText " + _pdf_utf16_hex_string(actual_text) + b" >> BDC\n"
@@ -683,10 +688,8 @@ def _set_page_actual_text(page, actual_text: str):
         # glyph anchors the same marked sequence without affecting appearance
         # or adding an independently selectable duplicate.
         + b"q\nBT /PDFCraftActualText 1 Tf 3 Tr 1 1 Td ( ) Tj ET\nQ\n"
-        # Restore the original coordinate system before closing ActualText.
-        # PDFKit flips the page coordinate system at the start of its stream.
-        + b"q\n" + contents.get_data()
-        + b"\nQ\nEMC\n"
+        + data
+        + b"\nEMC\n"
     )
     page[NameObject("/Contents")] = stream
     return page
