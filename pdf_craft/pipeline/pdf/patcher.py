@@ -646,7 +646,7 @@ def _formula_fragment_with_actual_text(pypdf, pdf: bytes, latex: str):
     This deliberately does *not* claim to construct a complete tagged PDF:
     the surrounding Qt text page has no structure tree. It does ensure that
     an extractor which supports marked-content ``ActualText`` sees the plain
-    formula once rather than the TeX fragment's implementation glyphs.
+    formula once rather than individual drawing glyphs.
     """
     fragment = pypdf.PdfReader(BytesIO(pdf)).pages[0]
     actual_text = latex_to_plain_text(latex)
@@ -683,8 +683,10 @@ def _set_page_actual_text(page, actual_text: str):
         # glyph anchors the same marked sequence without affecting appearance
         # or adding an independently selectable duplicate.
         + b"q\nBT /PDFCraftActualText 1 Tf 3 Tr 1 1 Td ( ) Tj ET\nQ\n"
-        + contents.get_data()
-        + b"\nEMC\n"
+        # Restore the original coordinate system before closing ActualText.
+        # PDFKit flips the page coordinate system at the start of its stream.
+        + b"q\n" + contents.get_data()
+        + b"\nQ\nEMC\n"
     )
     page[NameObject("/Contents")] = stream
     return page
