@@ -1,9 +1,9 @@
 import re
 
 from ...language import is_latin_letter
-from ...markdown.paragraph import HTMLTag
+from ...markdown.paragraph import HTMLTag, flatten
 from .chapter import BlockMember
-from .content import first, last
+from .content import Content, first, last
 
 # 句尾标识符号
 # to see https://github.com/opendatalab/MinerU/blob/fa1149cd4abf9db5e0f13e4e074cdb568be189f4/mineru/utils/span_pre_proc.py#L247
@@ -89,6 +89,21 @@ _NUMBERING_PATTERNS = tuple(
 )
 
 
+def _trailing_text(content: Content) -> str:
+    """返回段落末尾的连续文本，跨内联节点拼接。
+
+    引号常常和它前面的话不在同一个节点里：`He said “<em>Go.</em>”` 的收尾引号
+    是一个独立字符串节点。只看 `last()` 取到的那个字符串会丢掉 `<em>` 里的内容，
+    所以这里按文档顺序收集末尾的文本节点，遇到非文本节点（图表等）就停止。
+    """
+    parts: list[str] = []
+    for child in reversed(list(flatten(content))):
+        if not isinstance(child, str):
+            break
+        parts.append(child)
+    return "".join(reversed(parts))
+
+
 # too see https://github.com/opendatalab/MinerU/blob/fa1149cd4abf9db5e0f13e4e074cdb568be189f4/mineru/backend/pipeline/para_split.py#L253
 def check_mergeable(
     content1: list[str | BlockMember | HTMLTag[BlockMember]],
@@ -114,8 +129,11 @@ def check_mergeable(
 
     # 条件1b：收尾引号只在它收束整句时才算句尾。
     # `"…?"` 是完整的对话段；`"Hello,"` 后面还有 `she said`，属于同一句被断开。
-    if text1_stripped.endswith(_QUOTE_STOP_FLAGS) and text1_stripped[:-1].rstrip().endswith(_SENTENCE_STOP_FLAGS):
-        return False
+    # 引号可能和内联节点分开（`He said “<em>Go.</em>”` 的 `”` 是独立节点），
+    # 所以引号前的文本要跨节点回看，不能只看 `last()` 取到的那一个字符串。
+    if text1_stripped.endswith(_QUOTE_STOP_FLAGS):
+        if _trailing_text(content1).rstrip().removesuffix(text1_stripped[-1]).rstrip().endswith(_SENTENCE_STOP_FLAGS):
+            return False
 
     # 条件2：前一个段落结束的符号明显表明句子未结束，则必须合并
     if text1_stripped.endswith(_LINE_CONTINUE_FLAGS):
