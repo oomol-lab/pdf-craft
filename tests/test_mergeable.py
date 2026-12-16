@@ -69,6 +69,21 @@ _CONSTRUCTED_TEST_CASES: Iterable[tuple[_Content, _Content, bool, str]] = (
     # 不应合并的情况
     (["Complete sentence."], ["New sentence"], False, "句号结尾"),
     (["这是一句话。"], ["这是另一句话"], False, "中文句号"),
+    # 收尾引号（#676 修复后不再是空元组的漏项）
+    (
+        ['"Have you heard that Netherfield Park is let at last?"'],
+        ["Mr. Bennet replied that he had not."],
+        False,
+        "直引号收束整句对话",
+    ),
+    (
+        ["“Have you heard that Netherfield Park is let at last?”"],
+        ["Mr. Bennet replied that he had not."],
+        False,
+        "弯引号收束整句对话",
+    ),
+    (["他说：“走吧。”"], ["她点了点头。"], False, "中文对话收尾引号"),
+    (['He said, "Hello,"'], ["and then he left."], True, "引号前是逗号，句子未结束"),
     # 边界情况
     ([""], ["text"], False, "空内容"),
     (["   "], ["text"], False, "只有空白字符"),

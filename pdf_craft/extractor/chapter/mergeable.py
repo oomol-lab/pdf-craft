@@ -16,8 +16,6 @@ _LINE_STOP_FLAGS = (
     "？",
     ")",
     "）",
-    """,
-    """,
     ";",
     "；",
     "]",
@@ -25,6 +23,22 @@ _LINE_STOP_FLAGS = (
     "}",
     ">",
     "》",
+)
+
+# 收尾引号：只有收束整句时才算句尾。
+# `"Hello,"` 后接 `she said` 是同一句被断开，引号前的逗号已经说明了这一点。
+_QUOTE_STOP_FLAGS = (
+    "\"",
+    "”",
+)
+
+_SENTENCE_STOP_FLAGS = (
+    ".",
+    "!",
+    "?",
+    "。",
+    "！",
+    "？",
 )
 
 # 续行标识符号
@@ -96,6 +110,11 @@ def check_mergeable(
 
     # 条件1：前一个段落如果以句尾符号结尾，说明是完整段落，不应合并
     if text1_stripped.endswith(_LINE_STOP_FLAGS):
+        return False
+
+    # 条件1b：收尾引号只在它收束整句时才算句尾。
+    # `"…?"` 是完整的对话段；`"Hello,"` 后面还有 `she said`，属于同一句被断开。
+    if text1_stripped.endswith(_QUOTE_STOP_FLAGS) and text1_stripped[:-1].rstrip().endswith(_SENTENCE_STOP_FLAGS):
         return False
 
     # 条件2：前一个段落结束的符号明显表明句子未结束，则必须合并
