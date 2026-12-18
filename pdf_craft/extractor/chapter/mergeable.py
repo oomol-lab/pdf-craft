@@ -1,9 +1,10 @@
 import re
+from typing import Iterator
 
 from ...language import is_latin_letter
 from ...markdown.paragraph import HTMLTag
 from .chapter import BlockMember
-from .content import first, last
+from .content import Content, first, last
 
 # 句尾标识符号
 # to see https://github.com/opendatalab/MinerU/blob/fa1149cd4abf9db5e0f13e4e074cdb568be189f4/mineru/utils/span_pre_proc.py#L247
@@ -16,8 +17,6 @@ _LINE_STOP_FLAGS = (
     "？",
     ")",
     "）",
-    """,
-    """,
     ";",
     "；",
     "]",
@@ -26,6 +25,35 @@ _LINE_STOP_FLAGS = (
     ">",
     "》",
 )
+
+_CLOSING_QUOTES = ('"', "”")
+_SENTENCE_TERMINATORS = frozenset(".!?。！？")
+
+
+def _reverse_parts(content: Content) -> Iterator[str | BlockMember]:
+    for part in reversed(content):
+        if isinstance(part, HTMLTag):
+            yield from _reverse_parts(part.children)
+        else:
+            yield part
+
+
+def _ends_with_quoted_sentence(content: Content) -> bool:
+    parts = _reverse_parts(content)
+    tail = next(parts, "")
+    if not isinstance(tail, str):
+        return False
+    before_quote = tail.rstrip()[:-1].rstrip()
+    if before_quote:
+        return before_quote[-1] in _SENTENCE_TERMINATORS
+    # Inline formatting may put the punctuation in the preceding text node.
+    for part in parts:
+        if not isinstance(part, str):
+            return False
+        if text := part.rstrip():
+            return text[-1] in _SENTENCE_TERMINATORS
+    return False
+
 
 # 续行标识符号
 _LINE_CONTINUE_FLAGS = (
@@ -96,6 +124,9 @@ def check_mergeable(
 
     # 条件1：前一个段落如果以句尾符号结尾，说明是完整段落，不应合并
     if text1_stripped.endswith(_LINE_STOP_FLAGS):
+        return False
+
+    if text1_stripped.endswith(_CLOSING_QUOTES) and _ends_with_quoted_sentence(content1):
         return False
 
     # 条件2：前一个段落结束的符号明显表明句子未结束，则必须合并
