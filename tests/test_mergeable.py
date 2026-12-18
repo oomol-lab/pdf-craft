@@ -1,11 +1,18 @@
 import unittest
 from typing import Iterable
 
-from pdf_craft.markdown.paragraph import HTMLTag
+from pdf_craft.markdown.paragraph import HTMLTag, tag_definition
 from pdf_craft.extractor.chapter import BlockMember
 from pdf_craft.extractor.chapter.mergeable import check_mergeable
 
 _Content = list[str | BlockMember | HTMLTag[BlockMember]]
+
+
+def _em(text: str) -> HTMLTag[BlockMember]:
+    definition = tag_definition("em")
+    assert definition is not None
+    return HTMLTag(definition=definition, attributes=[], children=[text])
+
 
 # history bugs
 _REAL_BUG_CASES: Iterable[tuple[_Content, _Content, bool, str]] = (
@@ -69,6 +76,34 @@ _CONSTRUCTED_TEST_CASES: Iterable[tuple[_Content, _Content, bool, str]] = (
     # 不应合并的情况
     (["Complete sentence."], ["New sentence"], False, "句号结尾"),
     (["这是一句话。"], ["这是另一句话"], False, "中文句号"),
+    # 收尾引号（#676 修复后不再是空元组的漏项）
+    (
+        ['"Have you heard that Netherfield Park is let at last?"'],
+        ["Mr. Bennet replied that he had not."],
+        False,
+        "直引号收束整句对话",
+    ),
+    (
+        ["“Have you heard that Netherfield Park is let at last?”"],
+        ["Mr. Bennet replied that he had not."],
+        False,
+        "弯引号收束整句对话",
+    ),
+    (["他说：“走吧。”"], ["她点了点头。"], False, "中文对话收尾引号"),
+    (['He said, "Hello,"'], ["and then he left."], True, "引号前是逗号，句子未结束"),
+    # 收尾引号与前面的句子分处不同节点：只看末尾那个字符串会漏掉句号
+    (
+        ["He said “", _em("Go."), "”"],
+        ["And then he left."],
+        False,
+        "内联节点里的句号 + 独立引号节点",
+    ),
+    (
+        ["He said “", _em("Hello,"), "”"],
+        ["and then he left."],
+        True,
+        "内联节点里的逗号 + 独立引号节点",
+    ),
     # 边界情况
     ([""], ["text"], False, "空内容"),
     (["   "], ["text"], False, "只有空白字符"),
