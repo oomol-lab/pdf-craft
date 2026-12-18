@@ -1,7 +1,8 @@
 import re
+from typing import Iterator
 
 from ...language import is_latin_letter
-from ...markdown.paragraph import HTMLTag, flatten
+from ...markdown.paragraph import HTMLTag
 from .chapter import BlockMember
 from .content import Content, first, last
 
@@ -25,21 +26,34 @@ _LINE_STOP_FLAGS = (
     "》",
 )
 
-# 收尾引号：只有收束整句时才算句尾。
-# `"Hello,"` 后接 `she said` 是同一句被断开，引号前的逗号已经说明了这一点。
-_QUOTE_STOP_FLAGS = (
-    "\"",
-    "”",
-)
+_CLOSING_QUOTES = ('"', "”")
+_SENTENCE_TERMINATORS = frozenset(".!?。！？")
 
-_SENTENCE_STOP_FLAGS = (
-    ".",
-    "!",
-    "?",
-    "。",
-    "！",
-    "？",
-)
+
+def _reverse_parts(content: Content) -> Iterator[str | BlockMember]:
+    for part in reversed(content):
+        if isinstance(part, HTMLTag):
+            yield from _reverse_parts(part.children)
+        else:
+            yield part
+
+
+def _ends_with_quoted_sentence(content: Content) -> bool:
+    parts = _reverse_parts(content)
+    tail = next(parts, "")
+    if not isinstance(tail, str):
+        return False
+    before_quote = tail.rstrip()[:-1].rstrip()
+    if before_quote:
+        return before_quote[-1] in _SENTENCE_TERMINATORS
+    # Inline formatting may put the punctuation in the preceding text node.
+    for part in parts:
+        if not isinstance(part, str):
+            return False
+        if text := part.rstrip():
+            return text[-1] in _SENTENCE_TERMINATORS
+    return False
+
 
 # 续行标识符号
 _LINE_CONTINUE_FLAGS = (
@@ -89,21 +103,6 @@ _NUMBERING_PATTERNS = tuple(
 )
 
 
-def _trailing_text(content: Content) -> str:
-    """返回段落末尾的连续文本，跨内联节点拼接。
-
-    引号常常和它前面的话不在同一个节点里：`He said “<em>Go.</em>”` 的收尾引号
-    是一个独立字符串节点。只看 `last()` 取到的那个字符串会丢掉 `<em>` 里的内容，
-    所以这里按文档顺序收集末尾的文本节点，遇到非文本节点（图表等）就停止。
-    """
-    parts: list[str] = []
-    for child in reversed(list(flatten(content))):
-        if not isinstance(child, str):
-            break
-        parts.append(child)
-    return "".join(reversed(parts))
-
-
 # too see https://github.com/opendatalab/MinerU/blob/fa1149cd4abf9db5e0f13e4e074cdb568be189f4/mineru/backend/pipeline/para_split.py#L253
 def check_mergeable(
     content1: list[str | BlockMember | HTMLTag[BlockMember]],
@@ -127,13 +126,8 @@ def check_mergeable(
     if text1_stripped.endswith(_LINE_STOP_FLAGS):
         return False
 
-    # 条件1b：收尾引号只在它收束整句时才算句尾。
-    # `"…?"` 是完整的对话段；`"Hello,"` 后面还有 `she said`，属于同一句被断开。
-    # 引号可能和内联节点分开（`He said “<em>Go.</em>”` 的 `”` 是独立节点），
-    # 所以引号前的文本要跨节点回看，不能只看 `last()` 取到的那一个字符串。
-    if text1_stripped.endswith(_QUOTE_STOP_FLAGS):
-        if _trailing_text(content1).rstrip().removesuffix(text1_stripped[-1]).rstrip().endswith(_SENTENCE_STOP_FLAGS):
-            return False
+    if text1_stripped.endswith(_CLOSING_QUOTES) and _ends_with_quoted_sentence(content1):
+        return False
 
     # 条件2：前一个段落结束的符号明显表明句子未结束，则必须合并
     if text1_stripped.endswith(_LINE_CONTINUE_FLAGS):
