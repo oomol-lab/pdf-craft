@@ -12,6 +12,7 @@ from pdf_craft.transformer.xml_translator.segment import (
     BlockSegment, InlineSegment, search_inline_segments, search_text_segments,
 )
 from pdf_craft.transformer.xml_translator.xml_translator.callbacks import warp_callbacks
+from pdf_craft.transformer.xml_translator.xml_translator.score import expand_to_score_segments
 from pdf_craft.transformer.xml_translator.xml_translator.stream_mapper import (
     InlineSegmentMapping, XMLStreamMapper,
 )
@@ -135,6 +136,32 @@ class TestEmptyInlineRoundTrip(unittest.TestCase):
 
 
 class TestInlineReferenceTranslation(unittest.IsolatedAsyncioTestCase):
+    async def test_context_stops_at_exact_inline_score_boundaries(self):
+        source = '<body><p>Alpha <em>beta</em> gamma</p><p>One <em>two</em> three</p></body>'
+        encoding = get_encoding('cl100k_base')
+        left, right = [
+            [part.score for part in expand_to_score_segments(encoding, inline)]
+            for inline in search_inline_segments(search_text_segments(fromstring(source)))
+        ]
+        requests: list[list[str]] = []
+
+        async def record(inlines: list[InlineSegment]) -> list[InlineSegmentMapping | None]:
+            requests.append([''.join(part.text for part in inline) for inline in inlines])
+            return list(_identity_mappings(inlines))
+
+        for budget, index, expected in (
+            (sum(left) + right[0], 0, ['Alpha beta gamma', 'One ']),
+            (sum(right) + left[-1], 1, [' gamma', 'One two three']),
+        ):
+            with self.subTest(budget=budget):
+                requests.clear()
+                mapper = XMLStreamMapper(encoding, max_group_score=budget)
+                results = [mappings async for _, mappings in mapper.map_stream_async(
+                    iter([fromstring(source)]), warp_callbacks(None, None, None), record, window=1,
+                )]
+                self.assertEqual(requests[index], expected)
+                self.assertEqual(len(results[0]), 2)
+
     async def test_identity_translation_keeps_refs_in_their_original_fragment_positions(self):
         for fragments in (
             ['Before<ref id="1-1"/>after'],
