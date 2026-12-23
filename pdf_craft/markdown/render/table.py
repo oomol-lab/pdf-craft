@@ -63,7 +63,9 @@ class _GFMTableConverter(MarkdownConverter):
                 raise _TableComplexityException(
                     f"Table has colspan={colspan_str} (GFM doesn't support colspan)"
                 )
-            if int(rowspan_str) > 1:
+            # A zero rowspan covers the remaining rows in the row group.
+            rowspan_value = int(rowspan_str)
+            if rowspan_value == 0 or rowspan_value > 1:
                 raise _TableComplexityException(
                     f"Table has rowspan={rowspan_str} (GFM doesn't support rowspan)"
                 )

@@ -63,6 +63,23 @@ class TestRenderTableContent(unittest.TestCase):
         assert "<table>" in result
         assert 'rowspan="2"' in result
 
+    def test_zero_rowspan_preserves_html(self):
+        for cell in ("td", "th"):
+            with self.subTest(cell=cell):
+                html = (
+                    "<table><tbody>"
+                    f'<tr><{cell} rowspan="0">Group</{cell}><td>A</td></tr>'
+                    "<tr><td>B</td></tr>"
+                    "</tbody></table>"
+                )
+
+                assert render_table_content(html) == html
+
+    def test_rowspan_one_converts_to_gfm(self):
+        html = '<table><tr><td rowspan="1">A</td><td>B</td></tr></table>'
+
+        assert "|" in render_table_content(html)
+
     def test_table_with_colspan_1_converts_to_gfm(self):
         """Table with colspan=1 (default) should convert to GFM."""
         html = (
