@@ -193,13 +193,23 @@ def _render_asset_content(
         if asset.content:
             if has_content_before:
                 yield "\n\n"
-            yield render_table_content(
-                html_string="".join(
+
+            def render_table(payload: _MemberRender) -> str:
+                return "".join(
                     render_markdown_paragraph(
                         children=asset.content,
-                        render_payload=render_member,
+                        render_payload=payload,
                     )
                 )
+
+            # Raw HTML shows Markdown escapes literally. Keep text as supplied,
+            # but still render expressions and references through render_member.
+            def html_member(part: BlockMember | str) -> Iterable[str]:
+                return (part,) if isinstance(part, str) else render_member(part)
+
+            yield render_table_content(
+                html_string=render_table(render_member),
+                html_fallback=lambda: render_table(html_member),
             )
 
     elif asset.ref == "image":

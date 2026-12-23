@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable
 
 from markdownify import MarkdownConverter
 
@@ -75,10 +75,12 @@ class _GFMTableConverter(MarkdownConverter):
             ) from error
 
 
-def render_table_content(html_string: str) -> str:
+def render_table_content(
+    html_string: str, *, html_fallback: Callable[[], str] | None = None
+) -> str:
     try:
         converter = _GFMTableConverter(heading_style="ATX")
         gfm_table = converter.convert(html_string).strip()
         return gfm_table
     except _TableComplexityException:
-        return html_string
+        return html_fallback() if html_fallback is not None else html_string
