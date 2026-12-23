@@ -1,7 +1,11 @@
 """Tests for table rendering functionality."""
 
 import unittest
+from pathlib import Path
 
+from pdf_craft.expression import ExpressionKind
+from pdf_craft.extractor.chapter import InlineExpression, SourceAsset, StandaloneAsset
+from pdf_craft.markdown.render.layouts import render_layouts
 from pdf_craft.markdown.render.table import render_table_content
 
 
@@ -62,6 +66,50 @@ class TestRenderTableContent(unittest.TestCase):
         # Should preserve HTML
         assert "<table>" in result
         assert 'rowspan="2"' in result
+
+    def test_zero_rowspan_preserves_html(self):
+        for cell in ("td", "th"):
+            with self.subTest(cell=cell):
+                html = (
+                    "<table><tbody>"
+                    f'<tr><{cell} rowspan="0">Group</{cell}><td>A</td></tr>'
+                    "<tr><td>B</td></tr>"
+                    "</tbody></table>"
+                )
+
+                assert render_table_content(html) == html
+
+    def test_rowspan_one_converts_to_gfm(self):
+        html = '<table><tr><td rowspan="1">A</td><td>B</td></tr></table>'
+
+        result = render_table_content(html)
+
+        assert "| A | B |" in result
+        assert "---" in result
+        assert "<table>" not in result
+
+    def test_html_table_uses_literal_text_and_preserves_expressions(self):
+        start = '<table><tr><td rowspan="0">'
+        label = r"Cost $5 at C:\books"
+        end = "</td></tr><tr><td>B</td></tr></table>"
+        asset = SourceAsset(
+            1,
+            "table",
+            (0, 0, 100, 100),
+            content=[
+                start,
+                label,
+                "</td><td>",
+                InlineExpression(ExpressionKind.INLINE_DOLLAR, r"\alpha"),
+                end,
+            ],
+        )
+
+        result = "".join(
+            render_layouts([StandaloneAsset(asset)], Path(), Path(), Path(), 0)
+        )
+
+        assert result == start + label + r"</td><td>$\alpha$" + end
 
     def test_table_with_colspan_1_converts_to_gfm(self):
         """Table with colspan=1 (default) should convert to GFM."""
