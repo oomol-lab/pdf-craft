@@ -340,7 +340,7 @@ class XMLStreamMapper:
         )
         if remain_score > 0:
             resource = resources.pop() if remain_head else resources.pop(0)
-            inline_segment, score_segments = resource.payload
+            _, score_segments = resource.payload
             score_segments, remain_score = _truncate_items(
                 items=score_segments,
                 score=lambda score_segment: score_segment.score,
@@ -361,11 +361,10 @@ class XMLStreamMapper:
                     else:
                         score_segments.insert(0, score_segment)
 
-                inline_segment = next(
-                    search_inline_segments(s.text_segment for s in score_segments),
-                    None,
-                )
-
+            inline_segment = next(
+                search_inline_segments(segment.text_segment for segment in score_segments),
+                None,
+            )
             if inline_segment is not None:
                 resource = Resource(
                     count=sum(s.score for s in score_segments),
