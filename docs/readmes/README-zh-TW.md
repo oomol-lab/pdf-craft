@@ -42,6 +42,8 @@ PDF Craft 是一個專為掃描書籍、論文與技術文件設計的 Python �
 
 可直接線上使用 [PDF 轉 EPUB](https://pdfcraft.ai/zh-Hant/pdf-craft/)、[掃描版 PDF 翻譯](https://pdfcraft.ai/zh-Hant/pdf-translator/) 與 [EPUB 雙語翻譯](https://pdfcraft.ai/zh-Hant/epub-translator/)，或在[轉換案例](https://pdfcraft.ai/zh-Hant/library/)中檢視原頁對照效果。
 
+也可下載 [Windows / macOS](https://pdfcraft.ai/zh-Hant/download/) 與 [iPhone / iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 用戶端閱讀轉換後的電子書。
+
 ## 直接線上轉換，免安裝
 
 想把手上的掃描 PDF 變成可編輯的 Markdown 或方便閱讀的 EPUB？使用 **[PDF Craft Online · pdfcraft.ai](https://pdfcraft.ai/pdf-craft/)**，在瀏覽器上傳檔案、提交轉換工作，完成後即可下載結果。不必安裝 Python、設定 CUDA，也不用自行尋找 OCR 服務或填寫 API 金鑰。

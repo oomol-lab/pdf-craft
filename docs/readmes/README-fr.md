@@ -42,6 +42,8 @@ PDF Craft est une bibliothèque Python conçue pour les livres numérisés, les 
 
 Utilisez PDF Craft en ligne pour [convertir un PDF en EPUB](https://pdfcraft.ai/fr-FR/pdf-craft/), [traduire un PDF scanné](https://pdfcraft.ai/fr-FR/pdf-translator/) ou [traduire un EPUB bilingue](https://pdfcraft.ai/fr-FR/epub-translator/), ou consultez les [Exemples de conversion](https://pdfcraft.ai/fr-FR/library/).
 
+Des applications de lecture natives sont également disponibles pour [Windows et macOS](https://pdfcraft.ai/fr-FR/download/) ainsi que pour [iPhone et iPad sur l'App Store](https://apps.apple.com/app/pdf-craft/id6758322244).
+
 ## Convertissez vos fichiers en ligne, sans rien installer
 
 Vous avez un PDF numérisé à modifier en Markdown ou à lire en EPUB ? Avec **[PDF Craft Online · pdfcraft.ai](https://pdfcraft.ai/pdf-craft/)**, importez votre fichier dans le navigateur, lancez la conversion, puis téléchargez le résultat une fois le traitement terminé. Pas de Python à installer, de CUDA à configurer, ni de service OCR ou de clé API à prévoir.

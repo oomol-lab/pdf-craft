@@ -42,6 +42,8 @@ PDF Craft — библиотека Python для сканированных кн
 
 Используйте PDF Craft Онлайн для [конвертации PDF в EPUB](https://pdfcraft.ai/ru-RU/pdf-craft/), [перевода сканированных PDF](https://pdfcraft.ai/ru-RU/pdf-translator/) и [двуязычного перевода EPUB](https://pdfcraft.ai/ru-RU/epub-translator/), или посмотрите [Примеры конвертации](https://pdfcraft.ai/ru-RU/library/).
 
+Также доступны нативные приложения для чтения на [Windows и macOS](https://pdfcraft.ai/ru-RU/download/) и на [iPhone и iPad в App Store](https://apps.apple.com/app/pdf-craft/id6758322244).
+
 ## Конвертируйте прямо в браузере — без установки
 
 Хотите редактировать сканированный PDF в Markdown или читать его как EPUB? Откройте **[PDF Craft Online · pdfcraft.ai](https://pdfcraft.ai/pdf-craft/)**: загрузите файл в браузере, запустите конвертацию и скачайте результат, когда он будет готов. Не нужно устанавливать Python, настраивать CUDA, искать OCR-сервис или вводить ключ API.

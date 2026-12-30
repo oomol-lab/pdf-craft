@@ -42,6 +42,8 @@ PDF Craft は、スキャンした書籍や論文、技術文書を扱う Python
 
 オンライン版では [PDF から EPUB 変換](https://pdfcraft.ai/ja-JP/pdf-craft/)、[スキャン PDF 翻訳](https://pdfcraft.ai/ja-JP/pdf-translator/)、[対訳 EPUB 翻訳](https://pdfcraft.ai/ja-JP/epub-translator/) を利用でき、[変換サンプル](https://pdfcraft.ai/ja-JP/library/) で元の PDF と並べて確認できます。
 
+[Windows・macOS](https://pdfcraft.ai/ja-JP/download/) および [iPhone・iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 向けのリーダーアプリも利用できます。
+
 ## インストール不要。ブラウザーでそのまま変換
 
 手元のスキャン PDF を、編集できる Markdown や読みやすい EPUB にしたい方は、**[PDF Craft Online · pdfcraft.ai](https://pdfcraft.ai/pdf-craft/)** をご利用ください。ブラウザーでファイルをアップロードして変換を開始し、完了後に結果をダウンロードできます。Python のインストールや CUDA の設定、OCR サービスの契約・API キーの設定は不要です。
