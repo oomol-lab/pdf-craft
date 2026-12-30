@@ -43,7 +43,7 @@ PDF Craft ist eine Python-Bibliothek für gescannte Bücher, wissenschaftliche A
 
 Nutze PDF Craft Online für [PDF-zu-EPUB-Konvertierung](https://pdfcraft.ai/de-DE/pdf-craft/), [PDF-Übersetzung](https://pdfcraft.ai/de-DE/pdf-translator/) oder [zweisprachige EPUB-Übersetzung](https://pdfcraft.ai/de-DE/epub-translator/), oder prüfe echte Ergebnisse in den [Konvertierungsbeispielen](https://pdfcraft.ai/de-DE/library/).
 
-OOMOL bietet **PDF Craft** auch als Lese-App für [Windows & macOS](https://pdfcraft.ai/de-DE/download/) sowie [iPhone & iPad (App Store)](https://apps.apple.com/app/pdf-craft/id6758322244) an – zum lokalen Lesen auf deinem Gerät, mit gemeinsamem Konvertierungsverlauf und Guthaben über alle Plattformen hinweg.
+**PDF Craft** ist auch als Lese-App für [Windows & macOS](https://pdfcraft.ai/de-DE/download/) sowie [iPhone & iPad (App Store)](https://apps.apple.com/app/pdf-craft/id6758322244) verfügbar – zum lokalen Lesen auf deinem Gerät, mit gemeinsamem Konvertierungsverlauf und Guthaben über alle Plattformen hinweg.
 
 ## Direkt im Browser konvertieren — ohne Installation
 

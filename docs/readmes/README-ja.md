@@ -43,7 +43,7 @@ PDF Craft は、スキャンした書籍や論文、技術文書を扱う Python
 
 オンライン版では [PDF から EPUB 変換](https://pdfcraft.ai/ja-JP/pdf-craft/)、[スキャン PDF 翻訳](https://pdfcraft.ai/ja-JP/pdf-translator/)、[対訳 EPUB 翻訳](https://pdfcraft.ai/ja-JP/epub-translator/) を利用でき、[変換サンプル](https://pdfcraft.ai/ja-JP/library/) で元の PDF と並べて確認できます。
 
-OOMOL は [Windows・macOS](https://pdfcraft.ai/ja-JP/download/) および [iPhone・iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 向けの **PDF Craft** リーダーアプリも提供しています。端末内でローカル読書しながら、同じアカウントで変換履歴とクレジット残高を共有できます。
+**PDF Craft** は [Windows・macOS](https://pdfcraft.ai/ja-JP/download/) および [iPhone・iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 向けのリーダーアプリも提供しています。端末内でローカル読書しながら、同じアカウントで変換履歴とクレジット残高を共有できます。
 
 ## インストール不要。ブラウザーでそのまま変換
 
