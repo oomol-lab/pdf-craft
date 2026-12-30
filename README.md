@@ -16,7 +16,6 @@
   <p>
     <a href="https://pdfcraft.ai/"><strong>Official website</strong></a> ·
     <a href="https://pdfcraft.ai/pdf-craft/?utm_source=pdf_craft_readme&amp;utm_medium=referral&amp;utm_campaign=pdfcraft_online&amp;utm_content=readme_en_top"><strong>Convert PDFs online</strong></a> ·
-    <a href="https://pdfcraft.ai/download/"><strong>Download</strong></a> ·
     <a href="#quick-start"><strong>Python quick start</strong></a> ·
     <a href="#documentation"><strong>Documentation</strong></a>
   </p>
@@ -44,7 +43,7 @@ PDF Craft is a Python library for scanned books, research papers, and technical 
 
 Use PDF Craft Online for [PDF to EPUB conversion](https://pdfcraft.ai/pdf-craft/), [scanned PDF translation](https://pdfcraft.ai/pdf-translator/), or [bilingual EPUB translation](https://pdfcraft.ai/epub-translator/), or inspect side-by-side results in [Conversion Examples](https://pdfcraft.ai/library/).
 
-**PDF Craft** is also available for [Windows & macOS](https://pdfcraft.ai/download/) and [iPhone & iPad (App Store)](https://apps.apple.com/app/pdf-craft/id6758322244) — read locally on your device while sharing your conversion history and credit balance across Web, Windows, macOS, and iOS.
+Native reader apps are also available for [Windows and macOS](https://pdfcraft.ai/download/) and [iPhone and iPad on the App Store](https://apps.apple.com/app/pdf-craft/id6758322244).
 
 ## Convert online — no installation needed
 

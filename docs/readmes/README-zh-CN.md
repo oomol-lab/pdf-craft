@@ -16,7 +16,6 @@
   <p>
     <a href="https://pdfcraft.ai/"><strong>官方网站</strong></a> ·
     <a href="https://pdfcraft.ai/zh-CN/pdf-craft/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pdfcraft_online&amp;utm_content=readme_zh_cn_top"><strong>在线转换 PDF</strong></a> ·
-    <a href="https://pdfcraft.ai/zh-CN/download/"><strong>客户端下载</strong></a> ·
     <a href="#quick-start"><strong>Python 快速开始</strong></a> ·
     <a href="#documentation"><strong>使用文档</strong></a>
   </p>
@@ -44,7 +43,7 @@ PDF Craft 是一个面向扫描书籍、论文和技术文档的 Python 库，�
 
 可直接在线使用 [PDF 转 EPUB](https://pdfcraft.ai/zh-CN/pdf-craft/)、[扫描版 PDF 翻译](https://pdfcraft.ai/zh-CN/pdf-translator/) 与 [EPUB 双语翻译](https://pdfcraft.ai/zh-CN/epub-translator/)，或在[转换案例](https://pdfcraft.ai/zh-CN/library/)中查看原页对照效果。
 
-**PDF Craft** 也提供 [Windows / macOS](https://pdfcraft.ai/zh-CN/download/) 与 [iPhone / iPad（App Store）](https://apps.apple.com/cn/app/pdf-craft/id6758322244) 客户端，支持在本地阅读电子书，登录同一账号即可跨端共享转换记录和积分余额。
+也可下载 [Windows / macOS](https://pdfcraft.ai/zh-CN/download/) 与 [iPhone / iPad（App Store）](https://apps.apple.com/cn/app/pdf-craft/id6758322244) 客户端阅读转换后的电子书。
 
 ## 直接在线转换，无需安装
 
