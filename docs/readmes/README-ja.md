@@ -15,6 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>PDF をオンラインで変換</strong></a> ·
+    <a href="https://pdfcraft.ai/ja-JP/download/"><strong>デスクトップ・iOS アプリ</strong></a> ·
     <a href="#quick-start"><strong>Python クイックスタート</strong></a> ·
     <a href="#documentation"><strong>ドキュメント</strong></a>
   </p>
@@ -41,6 +42,8 @@ PDF Craft は、スキャンした書籍や論文、技術文書を扱う Python
 </table>
 
 オンライン版では [PDF から EPUB 変換](https://pdfcraft.ai/ja-JP/pdf-craft/)、[スキャン PDF 翻訳](https://pdfcraft.ai/ja-JP/pdf-translator/)、[対訳 EPUB 翻訳](https://pdfcraft.ai/ja-JP/epub-translator/) を利用でき、[変換サンプル](https://pdfcraft.ai/ja-JP/library/) で元の PDF と並べて確認できます。
+
+ネイティブアプリで読書したい場合は、OOMOL 公式の **PDF Craft** クライアント（[Windows / macOS 版](https://pdfcraft.ai/ja-JP/download/)、[iOS / iPadOS App Store 版](https://apps.apple.com/app/pdf-craft/id6758322244)）をダウンロードして、PC・iPhone・iPad で変換・翻訳・対訳読書を同期できます。
 
 ## インストール不要。ブラウザーでそのまま変換
 

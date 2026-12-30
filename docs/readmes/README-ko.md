@@ -15,6 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>PDF 온라인 변환</strong></a> ·
+    <a href="https://pdfcraft.ai/ko-KR/download/"><strong>데스크톱 및 iOS 앱</strong></a> ·
     <a href="#quick-start"><strong>Python 빠른 시작</strong></a> ·
     <a href="#documentation"><strong>문서</strong></a>
   </p>
@@ -41,6 +42,8 @@ PDF Craft는 스캔한 책, 논문, 기술 문서를 위한 Python 라이브러�
 </table>
 
 PDF Craft 온라인에서 [PDF를 EPUB으로 변환](https://pdfcraft.ai/ko-KR/pdf-craft/), [스캔 PDF 번역](https://pdfcraft.ai/ko-KR/pdf-translator/), [이중 언어 EPUB 번역](https://pdfcraft.ai/ko-KR/epub-translator/)을 바로 사용하거나 [변환 예시](https://pdfcraft.ai/ko-KR/library/)를 확인해 보세요.
+
+전용 리더 앱으로 읽고 싶다면 OOMOL 공식 **PDF Craft** 클라이언트([Windows / macOS](https://pdfcraft.ai/ko-KR/download/), [iOS / iPadOS App Store](https://apps.apple.com/app/pdf-craft/id6758322244))를 다운로드해 PC, iPhone, iPad에서 변환·번역과 이중 언어 독서를 동기화해 보세요.
 
 ## 설치 없이 브라우저에서 바로 변환하세요
 

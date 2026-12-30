@@ -15,6 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>Convertir un PDF en ligne</strong></a> ·
+    <a href="https://pdfcraft.ai/fr-FR/download/"><strong>App Desktop &amp; iOS</strong></a> ·
     <a href="#quick-start"><strong>Démarrage Python</strong></a> ·
     <a href="#documentation"><strong>Documentation</strong></a>
   </p>
@@ -41,6 +42,8 @@ PDF Craft est une bibliothèque Python conçue pour les livres numérisés, les 
 </table>
 
 Utilisez PDF Craft en ligne pour [convertir un PDF en EPUB](https://pdfcraft.ai/fr-FR/pdf-craft/), [traduire un PDF scanné](https://pdfcraft.ai/fr-FR/pdf-translator/) ou [traduire un EPUB bilingue](https://pdfcraft.ai/fr-FR/epub-translator/), ou consultez les [Exemples de conversion](https://pdfcraft.ai/fr-FR/library/).
+
+Vous préférez une application native ? Téléchargez le client officiel **PDF Craft** (par OOMOL) pour [Windows et macOS](https://pdfcraft.ai/fr-FR/download/) ou [iOS et iPadOS sur l'App Store](https://apps.apple.com/app/pdf-craft/id6758322244) pour convertir, traduire et lire vos livres EPUB et PDF synchronisés sur ordinateur, iPhone et iPad.
 
 ## Convertissez vos fichiers en ligne, sans rien installer
 
