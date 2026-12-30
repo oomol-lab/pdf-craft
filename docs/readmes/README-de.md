@@ -15,7 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>PDFs online konvertieren</strong></a> ·
-    <a href="https://pdfcraft.ai/de-DE/download/"><strong>Desktop- &amp; iOS-App</strong></a> ·
+    <a href="https://pdfcraft.ai/de-DE/download/"><strong>Desktop- &amp; iOS-Apps</strong></a> ·
     <a href="#quick-start"><strong>Python-Schnellstart</strong></a> ·
     <a href="#documentation"><strong>Dokumentation</strong></a>
   </p>
@@ -43,7 +43,7 @@ PDF Craft ist eine Python-Bibliothek für gescannte Bücher, wissenschaftliche A
 
 Nutze PDF Craft Online für [PDF-zu-EPUB-Konvertierung](https://pdfcraft.ai/de-DE/pdf-craft/), [PDF-Übersetzung](https://pdfcraft.ai/de-DE/pdf-translator/) oder [zweisprachige EPUB-Übersetzung](https://pdfcraft.ai/de-DE/epub-translator/), oder prüfe echte Ergebnisse in den [Konvertierungsbeispielen](https://pdfcraft.ai/de-DE/library/).
 
-Lieber eine native Lese-App? Lade den offiziellen **PDF Craft**-Client (von OOMOL) für [Windows & macOS](https://pdfcraft.ai/de-DE/download/) oder [iOS & iPadOS im App Store](https://apps.apple.com/app/pdf-craft/id6758322244) herunter – für lokales Lesen auf Desktop, iPhone und iPad (der Leseverlauf bleibt auf dem jeweiligen Gerät) bei gemeinsamem Guthaben und Konvertierungsverlauf über alle Geräte hinweg.
+Zum lokalen Lesen stehen außerdem die **PDF Craft**-Apps von OOMOL für [Windows & macOS](https://pdfcraft.ai/de-DE/download/) sowie [iPhone & iPad im App Store](https://apps.apple.com/app/pdf-craft/id6758322244) bereit; mit demselben Konto teilst du Konvertierungsverlauf und Guthaben zwischen Web, Desktop und iOS.
 
 ## Direkt im Browser konvertieren — ohne Installation
 

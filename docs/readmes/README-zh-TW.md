@@ -43,7 +43,7 @@ PDF Craft 是一個專為掃描書籍、論文與技術文件設計的 Python �
 
 可直接線上使用 [PDF 轉 EPUB](https://pdfcraft.ai/zh-Hant/pdf-craft/)、[掃描版 PDF 翻譯](https://pdfcraft.ai/zh-Hant/pdf-translator/) 與 [EPUB 雙語翻譯](https://pdfcraft.ai/zh-Hant/epub-translator/)，或在[轉換案例](https://pdfcraft.ai/zh-Hant/library/)中檢視原頁對照效果。
 
-需要本機書庫與用戶端閱讀體驗？下載官方 **PDF Craft** 用戶端（由 OOMOL 開發）：[Windows / macOS 桌面版](https://pdfcraft.ai/zh-Hant/download/) 與 [iOS / iPadOS App Store 官方版](https://apps.apple.com/app/pdf-craft/id6758322244)，支援本機閱讀與雙語檢視，登入同一帳號即可在網頁、桌面與 iOS 間共享轉換記錄與點數餘額（閱讀紀錄保留於本機）。
+也可以下載 OOMOL 推出的 **PDF Craft** [Windows / macOS 桌面版](https://pdfcraft.ai/zh-Hant/download/) 或 [iPhone / iPad App Store 用戶端](https://apps.apple.com/app/pdf-craft/id6758322244) 在本機閱讀電子書，登入同一帳號即可在網頁、桌面與 iOS 間共享轉換紀錄與點數餘額。
 
 ## 直接線上轉換，免安裝
 
