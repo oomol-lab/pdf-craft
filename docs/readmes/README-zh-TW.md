@@ -15,7 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>線上轉換 PDF</strong></a> ·
-    <a href="https://pdfcraft.ai/zh-Hant/download/"><strong>桌面與 iOS 用戶端</strong></a> ·
+    <a href="https://pdfcraft.ai/zh-Hant/download/"><strong>下載用戶端</strong></a> ·
     <a href="#quick-start"><strong>Python 快速開始</strong></a> ·
     <a href="#documentation"><strong>使用文件</strong></a>
   </p>
@@ -43,7 +43,7 @@ PDF Craft 是一個專為掃描書籍、論文與技術文件設計的 Python �
 
 可直接線上使用 [PDF 轉 EPUB](https://pdfcraft.ai/zh-Hant/pdf-craft/)、[掃描版 PDF 翻譯](https://pdfcraft.ai/zh-Hant/pdf-translator/) 與 [EPUB 雙語翻譯](https://pdfcraft.ai/zh-Hant/epub-translator/)，或在[轉換案例](https://pdfcraft.ai/zh-Hant/library/)中檢視原頁對照效果。
 
-也可以下載 OOMOL 推出的 **PDF Craft** [Windows / macOS 桌面版](https://pdfcraft.ai/zh-Hant/download/) 或 [iPhone / iPad App Store 用戶端](https://apps.apple.com/app/pdf-craft/id6758322244) 在本機閱讀電子書，登入同一帳號即可在網頁、桌面與 iOS 間共享轉換紀錄與點數餘額。
+OOMOL 也提供適用於 [Windows、macOS](https://pdfcraft.ai/zh-Hant/download/) 與 [iPhone / iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 的 **PDF Craft** 閱讀用戶端，支援在本機閱讀電子書，登入同一帳號即可跨裝置共享轉換紀錄與點數餘額。
 
 ## 直接線上轉換，免安裝
 

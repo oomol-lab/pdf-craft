@@ -15,7 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>Конвертировать PDF онлайн</strong></a> ·
-    <a href="https://pdfcraft.ai/ru-RU/download/"><strong>Приложения для ПК и iOS</strong></a> ·
+    <a href="https://pdfcraft.ai/ru-RU/download/"><strong>Скачать</strong></a> ·
     <a href="#quick-start"><strong>Быстрый старт с Python</strong></a> ·
     <a href="#documentation"><strong>Документация</strong></a>
   </p>
@@ -43,7 +43,7 @@ PDF Craft — библиотека Python для сканированных кн
 
 Используйте PDF Craft Онлайн для [конвертации PDF в EPUB](https://pdfcraft.ai/ru-RU/pdf-craft/), [перевода сканированных PDF](https://pdfcraft.ai/ru-RU/pdf-translator/) и [двуязычного перевода EPUB](https://pdfcraft.ai/ru-RU/epub-translator/), или посмотрите [Примеры конвертации](https://pdfcraft.ai/ru-RU/library/).
 
-Для локального чтения также доступны приложения **PDF Craft** от OOMOL для [Windows и macOS](https://pdfcraft.ai/ru-RU/download/) и [iPhone и iPad в App Store](https://apps.apple.com/app/pdf-craft/id6758322244) — с общей историей конвертаций и балансом кредитов между веб-версией, десктопом и iOS.
+OOMOL также предлагает приложения для чтения **PDF Craft** для [Windows и macOS](https://pdfcraft.ai/ru-RU/download/) и [iPhone и iPad (App Store)](https://apps.apple.com/app/pdf-craft/id6758322244) — читайте локально на устройстве и пользуйтесь общей историей конвертаций и балансом кредитов на всех платформах.
 
 ## Конвертируйте прямо в браузере — без установки
 

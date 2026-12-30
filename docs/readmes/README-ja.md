@@ -15,7 +15,7 @@
   </p>
   <p>
     <a href="https://pdfcraft.ai/pdf-craft/"><strong>PDF をオンラインで変換</strong></a> ·
-    <a href="https://pdfcraft.ai/ja-JP/download/"><strong>デスクトップ・iOS アプリ</strong></a> ·
+    <a href="https://pdfcraft.ai/ja-JP/download/"><strong>ダウンロード</strong></a> ·
     <a href="#quick-start"><strong>Python クイックスタート</strong></a> ·
     <a href="#documentation"><strong>ドキュメント</strong></a>
   </p>
@@ -43,7 +43,7 @@ PDF Craft は、スキャンした書籍や論文、技術文書を扱う Python
 
 オンライン版では [PDF から EPUB 変換](https://pdfcraft.ai/ja-JP/pdf-craft/)、[スキャン PDF 翻訳](https://pdfcraft.ai/ja-JP/pdf-translator/)、[対訳 EPUB 翻訳](https://pdfcraft.ai/ja-JP/epub-translator/) を利用でき、[変換サンプル](https://pdfcraft.ai/ja-JP/library/) で元の PDF と並べて確認できます。
 
-OOMOL の **PDF Craft** アプリ（[Windows / macOS 版](https://pdfcraft.ai/ja-JP/download/)、[iPhone / iPad App Store 版](https://apps.apple.com/app/pdf-craft/id6758322244)）で端末内に保存して読書することもできます。同じアカウントでログインすると、Web・デスクトップ・iOS 間で変換履歴とクレジット残高を共有できます。
+OOMOL は [Windows・macOS](https://pdfcraft.ai/ja-JP/download/) および [iPhone・iPad（App Store）](https://apps.apple.com/app/pdf-craft/id6758322244) 向けの **PDF Craft** リーダーアプリも提供しています。端末内でローカル読書しながら、同じアカウントで変換履歴とクレジット残高を共有できます。
 
 ## インストール不要。ブラウザーでそのまま変換
 
