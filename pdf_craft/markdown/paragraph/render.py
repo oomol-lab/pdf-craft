@@ -85,7 +85,8 @@ def _normalize_paragraph(parts: Iterable[str]) -> Generator[str, None, None]:
                 if (
                     part
                     and last_char is not None
-                    and (not is_chinese_char(last_char) or not is_chinese_char(part[0]))
+                    # "<" opens a tag, which may hold Chinese text.
+                    and not (is_chinese_char(last_char) and (is_chinese_char(part[0]) or part[0] == "<"))
                 ):
                     yield " "
             if part:
@@ -101,8 +102,10 @@ def _split_enters(parts: Iterable[str]) -> Generator[str, None, None]:
     for part in parts:
         if not part:
             continue
-        split_parts = part.splitlines()
-        yield split_parts[0]
-        for i in range(1, len(split_parts)):
-            yield "\n"
-            yield split_parts[i]
+        # A line break at the end of a part separates it from the next part.
+        for line in part.splitlines(keepends=True):
+            text = line.splitlines()[0]
+            if text:
+                yield text
+            if text != line:
+                yield "\n"
