@@ -16,6 +16,16 @@ class TestParagraphRender(unittest.TestCase):
         self.assertEqual(_render(parse_raw_markdown("see\n<b>this</b>\npage")), "see <b>this</b> page")
         self.assertEqual(_render(parse_raw_markdown("中文\n<b>中文</b>")), "中文<b>中文</b>")
 
+    def test_space_before_line_break_is_not_doubled(self):
+        formula = InlineExpression(ExpressionKind.INLINE_DOLLAR, "x")
+
+        self.assertEqual(_render(parse_raw_markdown("see \n<b>this</b>")), "see <b>this</b>")
+        self.assertEqual(_render(["value \n", formula]), "value $x$")
+
+    def test_less_than_sign_in_text_is_not_a_tag(self):
+        self.assertEqual(_render(["数值\n< 5"]), "数值 < 5")
+        self.assertEqual(_render(parse_raw_markdown("数值\n< 5")), "数值 < 5")
+
 
 def _render(content) -> str:
     fragment = SourceTextFragment(page_index=1, source_order=0, bbox=(0, 0, 1, 1), content=content)
